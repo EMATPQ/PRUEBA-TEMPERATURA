@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Cambios de Estado de la Materia</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      text-align: center;
+      background: linear-gradient(to bottom, #87cefa, #f0f8ff);
+      padding: 20px;
+    }
+    h1 {
+      color: #333;
+    }
+    #contenedor {
+      margin: 20px auto;
+      width: 300px;
+      height: 300px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.5em;
+      font-weight: bold;
+      color: white;
+      transition: background 0.5s;
+    }
+    input[type=range] {
+      width: 80%;
+      margin: 20px;
+    }
+    #temperatura {
+      font-size: 1.2em;
+      margin: 10px;
+    }
+  </style>
+</head>
+<body>
+  <h1>Juego: Cambios de Estado de la Materia</h1>
+  <p>Mueve el control de temperatura y observa cómo cambia la materia.</p>
+
+  <div id="contenedor">Sólido</div>
+  <div id="temperatura">Temperatura: 0 °C</div>
+
+  <input type="range" min="-50" max="150" value="0" id="slider">
+
+  <script>
+    const contenedor = document.getElementById("contenedor");
+    const temperaturaTexto = document.getElementById("temperatura");
+    const slider = document.getElementById("slider");
+
+    function actualizar() {
+      const temp = slider.value;
+      temperaturaTexto.textContent = `Temperatura: ${temp} °C`;
+
+      if (temp < 0) {
+        contenedor.textContent = "Sólido ❄️";
+        contenedor.style.background = "#1E90FF";
+      } else if (temp >= 0 && temp < 100) {
+        contenedor.textContent = "Líquido 💧";
+        contenedor.style.background = "#00CED1";
+      } else {
+        contenedor.textContent = "Gas 💨";
+        contenedor.style.background = "#FF6347";
+      }
+    }
+
+    slider.addEventListener("input", actualizar);
+    actualizar();
+  </script>
+</body>
+</html>
